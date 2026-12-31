@@ -13,7 +13,7 @@ Ali's framework. Analysis and education only: never a buy/sell recommendation, n
 - **BEARISH** (kelebihan sisi atas): longs are crowded by size. They are dump fuel if price turns.
 - **BULLISH** (kelebihan sisi bawah): shorts are crowded by size. They are squeeze fuel.
 
-This is a contrarian crowding read, not a momentum read. So the score uses crowding and fuel only. Momentum evidence changes confidence, never the score.
+The verdict is forward-looking: it states which forced-flow direction is most probable over the stated timeframe from now, until an invalidation close. It does not describe current price action — price can be trending today while the verdict is SIDEWAY, meaning neither side is crowded enough to force a directional move next. This is a contrarian crowding read, not a momentum read. So the score uses crowding and fuel only. Momentum evidence changes confidence, never the score.
 
 ## Flow
 
