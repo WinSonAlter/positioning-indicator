@@ -3,7 +3,7 @@ name: positioning-indicator
 description: Scored crowding read for futures assets (default BTC) giving INDIKATOR BULLISH, BEARISH, or SIDEWAY. Use whenever Ali asks for a positioning read, long/short balance, squeeze or dump fuel, or liquidation cluster balance.
 ---
 
-# Positioning Indicator v2.4: Bullish / Bearish / Sideway
+# Positioning Indicator v2.6: Bullish / Bearish / Sideway
 
 Ali's framework. Analysis and education only: never a buy/sell recommendation, never an entry signal with SL/TP, never a position calculator. Decisions stay Ali's. Answer in plain Indonesian using Ali's terms.
 
@@ -13,7 +13,7 @@ Ali's framework. Analysis and education only: never a buy/sell recommendation, n
 - **BEARISH** (kelebihan sisi atas): longs are crowded by size. They are dump fuel if price turns.
 - **BULLISH** (kelebihan sisi bawah): shorts are crowded by size. They are squeeze fuel.
 
-The verdict is forward-looking: it states which forced-flow direction is most probable over the stated timeframe from now, until an invalidation close. It does not describe current price action — price can be trending today while the verdict is SIDEWAY, meaning neither side is crowded enough to force a directional move next. This is a contrarian crowding read, not a momentum read. So the score uses crowding and fuel only. Momentum evidence changes confidence, never the score.
+The verdict is forward-looking: it states which side is more exposed to forced exits over the stated timeframe from now, until an invalidation close. It is not a tested probability. It does not describe current price action — price can be trending today while the verdict is SIDEWAY, meaning neither side is crowded enough to force a directional move next. This is a contrarian crowding read, not a momentum read. So the score uses crowding and fuel only. Momentum evidence changes confidence, never the score.
 
 ## Flow
 
@@ -94,12 +94,14 @@ Apply strictly in this order:
 2. **Hard caps** (take the lowest applicable cap):
    - Venue disagreement: cap at `sedang`.
    - Model disagreement or thin liquidity (holiday, weekend): cap at `sedang-rendah`.
+   - Hedging likely explains the crowded side (Flow step 3): cap a directional verdict at `sedang-rendah`.
+   - Unreleased binary catalyst inside the timeframe: cap at `sedang`.
 3. **Confirmations** (after caps; floor at `rendah`):
    - Check (1) spot and futures taker flow on the same window, and (2) close beyond the named level in Ali's timeframe. Wicks are `sapuan` until the close decides.
    - If both point against the verdict or lean, drop one level (`tinggi` -> `sedang` -> `sedang-rendah` -> `rendah`).
    - Price rising on futures takers with spot flat or selling is unconfirmed: say so.
 
-State catalysts in the window (session opens, expiry, macro).
+State catalysts in the window (session opens, expiry, macro) and mark each `belum`, `sebagian`, or `sudah` priced-in, with the evidence (price run into the event, funding/OI change, implied volatility, prediction markets). Without evidence, write `tidak diketahui`. This status is logged only: it never changes block scores or verdict thresholds.
 
 ## Output
 
@@ -127,10 +129,10 @@ Rezim: daily ADX(14) >=25 = `trending`, below = `ranging` (starting value).
 
 End every verdict with this table row, so Ali can paste it into his own log. Do not assume earlier verdicts are remembered. Mark skipped blocks `-`; leave results blank until checked.
 
-| Tanggal (WIB) | Aset | TF | Harga Awal | Rezim | A | B | C | D | E | % | Verdict | Keyakinan | Invalidation (Atas / Bawah) | Hasil 24h | Hasil 7d |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Tanggal (WIB) | Aset | TF | Harga Awal | Rezim | A | B | C | D | E | % | Verdict | Keyakinan | Invalidation (Atas / Bawah) | Katalis (status, bukti) | Hasil 24h | Hasil 7d |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Column A is the weighted score. After about 30 verdicts from the same skill version, review thresholds and which blocks misled, split by regime. Do not tune after a single miss.
+Column A is the weighted score. After about 30 verdicts from the same skill version, review thresholds and which blocks misled, split by regime and catalyst status. Do not tune after a single miss.
 
 ## Worked example (BTC, 2026-12-31; illustrates the arithmetic)
 
